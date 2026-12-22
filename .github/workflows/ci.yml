@@ -1,11 +1,12 @@
 name: ci
 
 on:
-  # Runs on every update to a pull request (the repo is public, so minutes are free). There is no push
-  # trigger on main: run it on demand with `gh workflow run ci.yml`, or wait for Mondays.
-  # PRs from first-time contributors wait for a maintainer to approve the run (repo setting).
+  # Runs on every update to a pull request and on every push to main (the repo is public, so minutes are
+  # free), plus on demand (`gh workflow run ci.yml`) and weekly. Runs for PRs from first-time contributors
+  # wait for a maintainer to approve them (repo setting).
+  push:
+    branches: [main]
   pull_request:
-    paths-ignore: ["docs/**", "assets/**", "**/*.md"]
     types: [opened, synchronize, reopened]
   workflow_dispatch:
   schedule:
