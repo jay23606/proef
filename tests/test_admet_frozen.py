@@ -24,28 +24,26 @@ def test_manifest_checksums_hold():
 def test_frozen_files_are_exempt_from_eol_conversion():
     """A core.autocrlf=true checkout must not rewrite checksummed frozen bytes.
 
-    Every frozen file is covered by a `.gitattributes` rule that turns off text/EOL handling (`-text` or `binary`).
+    Asks git itself (`git check-attr text`) whether each frozen file has EOL conversion turned off
+    (`text` unset, which `-text` and `binary` both produce).
     """
-    import fnmatch
-
-    rules = []
-    for line in Path(".gitattributes").read_text().splitlines():
-        line = line.strip()
-        if not line or line.startswith("#"):
-            continue
-        pattern, *attrs = line.split()
-        rules.append((pattern, attrs))
+    import subprocess
 
     man = json.loads((FROZEN / "MANIFEST.json").read_text())
-    for e in man["entries"]:
-        path = (FROZEN / e["path"]).as_posix()
-        # Last matching rule wins, as in git.
-        governing = None
-        for pattern, attrs in rules:
-            if fnmatch.fnmatch(path, pattern):
-                governing = attrs
-        assert governing is not None, f"no .gitattributes rule covers {path}"
-        assert "-text" in governing or "binary" in governing, f"{path} may be EOL-converted: {governing}"
+    paths = [(FROZEN / e["path"]).as_posix() for e in man["entries"]]
+    try:
+        out = subprocess.run(
+            ["git", "check-attr", "text", "--", *paths],
+            capture_output=True, text=True, check=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError) as exc:
+        pytest.skip(f"git check-attr unavailable: {exc}")
+    states = {}
+    for line in out.splitlines():  # "<path>: text: <state>"
+        path, _, state = line.rpartition(": text: ")
+        states[path] = state
+    for path in paths:
+        assert states.get(path) == "unset", f"{path} may be EOL-converted: text={states.get(path)}"
 
 
 def test_loaders_yield_splits_and_types():
