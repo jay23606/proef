@@ -103,6 +103,10 @@ Optional extras: `[api]` (workbench) · `[yaml]` (workflow files) · `[bio-rdkit
 (GP posterior for acquisition) · `[mcp-instruments]` · `[sandbox-agentenv]` ·
 `[sandbox-opensandbox]`.
 
+**Platforms.** Developed on macOS and Linux; CI runs on Ubuntu with Python 3.10 to 3.13. Windows is not supported yet:
+a first test run there had failures (see [#7](https://github.com/rbalachandar/proef/issues/7),
+[#15](https://github.com/rbalachandar/proef/issues/15), [#16](https://github.com/rbalachandar/proef/issues/16)).
+
 ### Set up a model (required for real use)
 
 Proef is built around a model that proposes the hypotheses, so set one up first. It is configured with environment
