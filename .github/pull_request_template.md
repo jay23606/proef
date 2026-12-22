@@ -4,6 +4,7 @@
 
 ## Checks run
 
+- [ ] This issue is assigned to me, or there is no other open pull request for it (see "Claim an issue first" in CONTRIBUTING.md)
 - [ ] `make lint` and `make typecheck`
 - [ ] `make test` and `make test-ci`
 - [ ] Added or updated a test that fails without this change

@@ -28,6 +28,19 @@ If `make` is not available (for example on Windows), run `python -m pytest -q` a
 In the pull request, say what you ran and what the result was. CI also runs on every pull request; a first
 contribution waits for a maintainer to approve the run.
 
+## Claim an issue first
+
+To avoid two people doing the same work:
+
+- **Comment on the issue before you start** (for example "I'd like to take this"). A maintainer assigns it to you.
+- **One open pull request per issue.** If an issue is already assigned, choose another one, or ask in the issue
+  whether you can help the assignee.
+- **A claim lapses after 14 days** with no linked pull request or update. The issue is then unassigned.
+- Typo fixes and other trivial documentation corrections do not need a claim.
+
+If two pull requests do arrive for one unassigned issue, the one that meets the checks first is merged and the
+other is closed with thanks.
+
 ## Conventions
 
 - **English** for code comments, documentation, issues and pull requests.

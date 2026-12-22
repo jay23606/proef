@@ -27,6 +27,15 @@ and for personal details before posting.
 7. **Dependencies and files.** No new dependency without a reason, no binary or large files, no keys or personal
    data, and no changes to `.github/` that the issue did not call for.
 
+## Competing pull requests
+
+- If the issue is **assigned**, review the assignee's pull request first. Tell any other author, politely, that the
+  issue was claimed and point to another issue.
+- If it is **not assigned** and two pull requests arrive, say so on both, state the bar (lint clean, a focused
+  diff, a local test report, accuracy that matches the documentation), and merge whichever meets it first. Close
+  the other with thanks.
+- Assign an issue as soon as someone claims it, and unassign it after 14 days of silence.
+
 ## AI-assisted contributions and reviews
 
 - Judge a pull request on its content, whoever or whatever wrote it. Fast turnaround or a generated look is not
