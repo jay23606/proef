@@ -50,8 +50,8 @@ the check. The rules are the same as for any contribution, and the person who su
 - **Run it.** Run the checks above yourself and report the real result. Do not state that tests passed unless you
   ran them. "Relying on CI" is not a test report.
 - **Stay in scope.** Tools often reformat or "improve" unrelated code. Remove those changes before submitting.
-- **A person submits it.** Pull requests opened and iterated entirely by an automated agent, with no person
-  reading the review comments, will be closed.
+- **A person submits it.** A pull request opened and iterated entirely by an automated agent, with no person
+  reading the review comments, may be closed.
 - **No private data.** Do not paste keys, tokens, unpublished data or personal data into an AI tool or into an
   issue or pull request.
 
