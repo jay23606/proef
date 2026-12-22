@@ -616,9 +616,12 @@ Longer design notes: [`docs/architecture.md`](docs/architecture.md) and [`docs/f
 
 ## Contributing
 
-Start with [`docs/ADAPTERS.md`](docs/ADAPTERS.md) and
-`proef new-adapter` scaffolds an adapter, and every scaffold is born with a passing test.
-Interface changes go through an ADR; see
+Start with [`CONTRIBUTING.md`](CONTRIBUTING.md): setup, the checks to run before a pull request, and the
+conventions. Issues labelled [`good first issue`](https://github.com/rbalachandar/proef/labels/good%20first%20issue)
+are scoped for a first contribution. Reviewers: [`docs/REVIEWING.md`](docs/REVIEWING.md).
+
+To add a lab, model or tool, read [`docs/ADAPTERS.md`](docs/ADAPTERS.md); `proef new-adapter` scaffolds an adapter, and
+every scaffold is born with a passing test. Interface changes go through an ADR; see
 [`docs/stability.md`](docs/stability.md). Apache-2.0.
 
 ## References & Sources
