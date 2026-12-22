@@ -11,6 +11,18 @@ and for personal details before posting.
 - CI runs for a first-time contributor wait for approval. Approve the run only after reading the diff. The
   workflows use no secrets and a read-only token, but a diff that changes `.github/` deserves a second look.
 
+## Files that steer tools and automation
+
+Changes to these files get an explicit, line-by-line look, whoever sends them: `AGENTS.md`, `CLAUDE.md`, editor
+and tool rules, MCP configuration, and anything under `.github/` (workflows, CODEOWNERS, templates). AI tools and
+automation read them as instructions, so a quiet edit can change what those tools do.
+
+- Never run an AI tool or a review bot on a pull request's files with credentials available. Workflows that use
+  secrets must not check out or execute code from a fork (`pull_request_target` with a checkout is the classic
+  mistake).
+- A review bot, if one is added, is advisory only and is triggered by a maintainer. Its comments are input to a
+  human review, not an approval.
+
 ## Checklist
 
 1. **Scope.** Does the diff do what the issue asks and nothing else? Unrelated reformatting or deleted comments
