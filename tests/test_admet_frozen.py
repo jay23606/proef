@@ -20,6 +20,34 @@ def test_manifest_checksums_hold():
     assert set(man["citations"]) == {"caco2_wang", "hia_hou", "bbb_martins"}
 
 
+@pytest.mark.usefixtures("repo_cwd")
+def test_frozen_files_are_exempt_from_eol_conversion():
+    """A core.autocrlf=true checkout must not rewrite checksummed frozen bytes.
+
+    Every frozen file is covered by a `.gitattributes` rule that turns off text/EOL handling (`-text` or `binary`).
+    """
+    import fnmatch
+
+    rules = []
+    for line in Path(".gitattributes").read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        pattern, *attrs = line.split()
+        rules.append((pattern, attrs))
+
+    man = json.loads((FROZEN / "MANIFEST.json").read_text())
+    for e in man["entries"]:
+        path = (FROZEN / e["path"]).as_posix()
+        # Last matching rule wins, as in git.
+        governing = None
+        for pattern, attrs in rules:
+            if fnmatch.fnmatch(path, pattern):
+                governing = attrs
+        assert governing is not None, f"no .gitattributes rule covers {path}"
+        assert "-text" in governing or "binary" in governing, f"{path} may be EOL-converted: {governing}"
+
+
 def test_loaders_yield_splits_and_types():
     from proef.adapters.data.admet import ADMETSplitDataset
     tr = list(ADMETSplitDataset("caco2_wang").train())

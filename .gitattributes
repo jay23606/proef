@@ -1,0 +1,4 @@
+# Checksummed frozen fixtures must keep their exact bytes on every platform.
+# `-text` turns off EOL conversion, so core.autocrlf=true cannot rewrite them to CRLF
+# and break the SHA-256 values pinned in MANIFEST.json.
+src/proef/adapters/data/frozen/** -text
